@@ -73,7 +73,164 @@ def rule_pts(box, ctx):
     return ["E6"] if len(ctx.points_in_box(box)) < 5 else []
 
 
-# Add at least three rule_* functions. Each returns a list of error codes.
+# ---------------------------------------------------------------------------
+# Luật mới của nhóm Shrimp (TB). Hàm phụ không bắt đầu bằng "rule_" để
+# script_eval.py không coi chúng là luật.
+# ---------------------------------------------------------------------------
+
+VEHICLES = {"Car", "Truck", "Bus"}
+# Tỷ lệ điểm sát ngoài mép / điểm trong hộp để gắn cờ E7. Thử trên dữ liệu tự tạo:
+# hộp xe 4,4 m dời 0,8 m theo chiều dài cho tỷ lệ ~0,17; hộp đúng ~0. Chỉnh sau khi đo vòng 1.
+E7_RATIO = 0.10
+
+
+def _local(points, box):
+    """Tọa độ điểm trong hệ của hộp: u dọc chiều dài (hướng đầu), v dọc chiều rộng."""
+    dx = points[:, 0] - box["x"]
+    dy = points[:, 1] - box["y"]
+    c, s = math.cos(box["yaw"]), math.sin(box["yaw"])
+    return c * dx + s * dy, -s * dx + c * dy
+
+
+def _inside(points, box):
+    u, v = _local(points, box)
+    return ((abs(u) <= box["l"] / 2) & (abs(v) <= box["w"] / 2)
+            & (abs(points[:, 2] - box["z"]) <= box["h"] / 2))
+
+
+def _object_points(box, ctx, margin):
+    """Điểm của vật quanh hộp: trong khung nới thêm `margin` mét, cao hơn mặt đường 0,25 m,
+    bỏ các điểm đã thuộc hộp khác. Trả về (u, v, points)."""
+    u, v = _local(ctx.points, box)
+    z = ctx.points[:, 2]
+    ground = ctx.ground_z(box)
+    floor = ground if ground is not None else box["z"] - box["h"] / 2
+    mask = ((abs(u) <= box["l"] / 2 + margin) & (abs(v) <= box["w"] / 2 + margin)
+            & (z > floor + 0.25) & (z <= box["z"] + box["h"] / 2 + 0.2))
+    for other in ctx.neighbors(box, 20):
+        mask &= ~_inside(ctx.points, other)
+    return u[mask], v[mask], ctx.points[mask]
+
+
+def _angle_diff(a, b):
+    """Độ lệch hai góc, trong [0, pi]."""
+    return abs((a - b + math.pi) % (2 * math.pi) - math.pi)
+
+
+def _axis_diff(a, b):
+    """Độ lệch hai trục không phân biệt đầu/đuôi, trong [0, pi/2]."""
+    return abs((a - b + math.pi / 2) % math.pi - math.pi / 2)
+
+
+def _corners(box):
+    c, s = math.cos(box["yaw"]), math.sin(box["yaw"])
+    l, w = box["l"] / 2, box["w"] / 2
+    return [(box["x"] + c * du - s * dv, box["y"] + s * du + c * dv)
+            for du, dv in ((l, w), (-l, w), (-l, -w), (l, -w))]
+
+
+def _clip(subject, clip):
+    """Cắt đa giác lồi `subject` bởi đa giác lồi `clip` (Sutherland–Hodgman, ngược chiều kim đồng hồ)."""
+    out = subject
+    for i in range(len(clip)):
+        (ax, ay), (bx, by) = clip[i], clip[(i + 1) % len(clip)]
+        side = lambda p: (bx - ax) * (p[1] - ay) - (by - ay) * (p[0] - ax)
+        inp, out = out, []
+        for j in range(len(inp)):
+            p, q = inp[j], inp[(j + 1) % len(inp)]
+            sp, sq = side(p), side(q)
+            if sp >= 0:
+                out.append(p)
+            if (sp >= 0) != (sq >= 0):
+                t = sp / (sp - sq)
+                out.append((p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])))
+        if not out:
+            return []
+    return out
+
+
+def _area(poly):
+    return abs(sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2)
+                   in zip(poly, poly[1:] + poly[:1]))) / 2 if len(poly) >= 3 else 0.0
+
+
+def _bev_iou(a, b):
+    inter = _area(_clip(_corners(a), _corners(b)))
+    union = a["l"] * a["w"] + b["l"] * b["w"] - inter
+    return inter / union if union > 0 else 0.0
+
+
+def rule_lop(box, ctx):
+    """E4 · Lớp không khớp kích thước theo ranh giới [R-RL-1] của guideline v0 (dung sai 10%)."""
+    cls, l, w, h = box["cls"], box["l"], box["w"], box["h"]
+    wrong = ((cls == "Car" and (l > 5.3 * 1.1 or h > 2.1 * 1.1))
+             or (cls == "Truck" and l <= 5.3 and w <= 2.1 and h <= 2.1 * 0.95)
+             or (cls == "Bus" and l < 10.0 * 0.9)
+             or (cls == "Pedestrian" and max(l, w) > 1.2)
+             or (cls == "Cyclist" and max(l, w) < 1.0))
+    return ["E4"] if wrong else []
+
+
+def rule_lech(box, ctx):
+    """E7 · Hộp cắt cụm điểm: nhiều điểm của vật nằm sát ngoài mép hộp (trong vành 0,6 m).
+    Che khuất chỉ làm mất điểm chứ không sinh điểm ngoài hộp, nên luật không báo nhầm khi chỉ thấy một mặt."""
+    margin = 0.3 if box["cls"] == "Pedestrian" else 0.6
+    u, v, _ = _object_points(box, ctx, margin)
+    inside = (abs(u) <= box["l"] / 2) & (abs(v) <= box["w"] / 2)
+    n_in, n_out = int(inside.sum()), int((~inside).sum())
+    return ["E7"] if n_out >= 10 and n_out > E7_RATIO * max(n_in, 1) else []
+
+
+def rule_truc(box, ctx):
+    """E1 lệch hướng · Yaw lệch trục chính của cụm điểm > 30°.
+    Chỉ xét khi cụm đủ dài (thấy được chiều dài xe), tránh báo nhầm khi chỉ thấy mặt trước/sau.
+    Không bắt được ngược đầu 180° (trục điểm không có chiều)."""
+    if box["cls"] not in VEHICLES | {"Cyclist"} or box["l"] < 1.5 * box["w"]:
+        return []
+    _, _, pts = _object_points(box, ctx, 0.5)
+    if len(pts) < 30:
+        return []
+    xy = pts[:, :2] - pts[:, :2].mean(axis=0)
+    vals, vecs = np.linalg.eigh(np.cov(xy.T))
+    if vals[1] < 4 * max(vals[0], 1e-9):
+        return []  # cụm tròn hoặc hình chữ L: trục không rõ
+    major = vecs[:, 1]
+    proj = xy @ major
+    if np.percentile(proj, 98) - np.percentile(proj, 2) < 0.6 * box["l"]:
+        return []  # chỉ thấy một mặt ngắn của xe
+    axis = math.atan2(major[1], major[0])
+    return ["E1"] if math.degrees(_axis_diff(box["yaw"], axis)) > 30 else []
+
+
+def rule_nguoc(box, ctx):
+    """E1 ngược đầu · Xe ngược chiều với ≥ 2 xe cùng làn (song song, lệch ngang ≤ 1,5 m, trong 15 m)
+    trong khi các xe đó cùng chiều với nhau. Ưu tiên precision: xe ngược chiều ở làn bên không bị gắn cờ."""
+    if box["cls"] not in VEHICLES:
+        return []
+    lane = []
+    for other in ctx.neighbors(box, 15):
+        if other["cls"] not in VEHICLES or math.degrees(_axis_diff(box["yaw"], other["yaw"])) > 20:
+            continue
+        dx, dy = box["x"] - other["x"], box["y"] - other["y"]
+        lateral = abs(-math.sin(other["yaw"]) * dx + math.cos(other["yaw"]) * dy)
+        if lateral <= 1.5:
+            lane.append(math.degrees(_angle_diff(box["yaw"], other["yaw"])))
+    return ["E1"] if len(lane) >= 2 and all(d > 150 for d in lane) else []
+
+
+def rule_trung(box, ctx):
+    """E6 hộp trùng · Hai hộp chồng nhau BEV-IoU > 0,3. Chỉ gắn cờ hộp có ít điểm hơn
+    (bằng nhau thì hộp có ID lớn hơn theo chuỗi) để không đếm một lỗi hai lần."""
+    mine = None
+    for other in ctx.neighbors(box, 20):
+        if _bev_iou(box, other) <= 0.3:
+            continue
+        if mine is None:
+            mine = int(_inside(ctx.points, box).sum())
+        theirs = int(_inside(ctx.points, other).sum())
+        if (mine, other["id"]) < (theirs, box["id"]):
+            return ["E6"]
+    return []
 
 
 def load_snapshot(path):
