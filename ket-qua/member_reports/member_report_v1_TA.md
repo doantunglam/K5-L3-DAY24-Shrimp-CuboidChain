@@ -1,6 +1,6 @@
 # Member report v1 · TA (doantunglam)
 
-Viết sau vòng 2. Số liệu lấy từ snapshot và audit đã nộp trên `main`, đo bằng `checks.py` hiện hành, không lấy từ gold. Mục "Chỉ số phụ" và bảng kết quả chưa đủ vì còn thiếu K2 của L4 (TE); phần này sẽ cập nhật khi có `r2_L4_K2.csv` và audit lượt 3 của L4.
+Viết sau vòng 2. Số liệu lấy từ snapshot và audit đã nộp trên `main`, đo bằng `checks.py` hiện hành, không lấy từ gold. Mục "Chỉ số phụ" đã cập nhật bằng `r2_L4_K2.csv` và audit lượt 3 của L4 (TE).
 
 ## Chỉ số cá nhân (cam kết ở v0)
 
@@ -25,7 +25,7 @@ Viết sau vòng 2. Số liệu lấy từ snapshot và audit đã nộp trên `
 
 ## Chỉ số phụ (vai K1, L4)
 
-Số vật thiếu (E5) mà K2 tìm thêm sau lượt K1 của tôi: vòng 1 = 3, mục tiêu vòng 2 ≤ 1. **Chưa đo:** `r2_L4_K2.csv` và audit lượt 3 của L4 (TE) chưa có. Số tôi biết chắc là ở lượt K1 tôi không thêm hộp nào (78 hộp so với 79 của T, sau khi xóa 1 hộp ma), và không tìm thấy hộp thiếu nào trên camera; điều này chỉ là kết quả của lượt tôi, K2 mới là phép đo.
+Số vật thiếu (E5) mà K2 tìm thêm sau lượt K1 của tôi: vòng 1 = 3, mục tiêu vòng 2 ≤ 1. **Vòng 2 = 0, đạt mục tiêu.** Cách đo: trong `audit_log_r2.csv`, các dòng L4 có `luot = 3`, `nguoi_kiem = TE` có 10 dòng (E7 4, E1 3, E2 1, E6 1, E3 1), không dòng nào mã E5. `r2_L4_K2.csv` có 78 cuboid, bằng `r2_L4_K1.csv`, và số hộp từng frame đều khớp (19, 17, 9, 9, 12, 12), nên K2 không thêm hộp nào. Giới hạn: một lượt K2 không tìm thêm vật thiếu chưa chứng minh L4 không còn vật thiếu, và 5 trong 10 dòng của TE là xác nhận cờ nhầm của script (`da_sua = khong`), không phải lỗi mới.
 
 ## Ba kết luận
 
