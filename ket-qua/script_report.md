@@ -152,7 +152,7 @@ Số "Cờ" là số cờ `checks.py` hiện tại (có `R_BUS`) còn trên snap
 | L5 | T | `r2_L5_T.csv` | 2 | 0 | 2 | Người đứng sát rào; xe gầm thấp (camera) |
 | L5 | K1 | `r2_L5_K1.csv` | 3 | 1 (thêm hộp E5) | 3 | Có xe đạp cạnh người; người đứng sát rào; xe gầm thấp |
 
-**Bộ v1 (`_K2`, T7):** `r2_L1_K2` 9 cờ (TB: sửa 8, giữ 9 có số đo trong `flags_L1_r2_K2.csv`), `r2_L2_K2` 6, `r2_L3_K2` 18, `r2_L5_K2` 3; tổng 36 cờ trên 4 phần việc. Chỉ L1 có tệp cổng K2 ghi lý do; L2, L5 chỉ có danh sách cờ, L3 không có tệp cổng K2. L4 chưa có K2.
+**Bộ v1 (`_K2`, T7):** `r2_L1_K2` 9 cờ (TB: sửa 8, giữ 9 có số đo trong `flags_L1_r2_K2.csv`), `r2_L2_K2` 6, `r2_L3_K2` 18, `r2_L4_K2` 7, `r2_L5_K2` 3; tổng **43 cờ** trên đủ 5 phần việc. Chỉ L1 có tệp cổng K2 ghi lý do từng cờ; L4 ghi lý do trong 5 dòng audit cờ nhầm, L2, L4, L5 chỉ có danh sách cờ, L3 không có tệp cổng K2.
 
 **Hai lỗi chuyền phát hiện nhờ so snapshot:**
 - K2 L2 bản đầu (PR #49) nạp `r2_L2_T` thay vì `r2_L2_K1`, làm mất 8 hộp K1 đã xoay và 2 hộp ma K1 đã xóa. TC làm lại từ `r2_L2_K1` (PR #56, #57); bản cuối khớp K1 52/52 hộp.
@@ -175,7 +175,7 @@ Chạy trên đủ 5 phần việc (10 snapshot `_T`, `_K1`), lịch `schedule_r
 | Recall | 70/98 = 0,714 | **17/46 = 0,370** | Vòng 2: 46 dòng đối chiếu được (3 dòng E5 không có hộp nằm ngoài mẫu) |
 | Precision tối thiểu | 70/256 = 0,273 | **17/123 = 0,138** | Cả hai cột đều tính `R_BUS` |
 | Hộp lỗi có bị gắn cờ (bất kỳ mã) | — | 29/44 hộp | L1 8/10, L2 1/11, L3 11/13, L4 9/10 |
-| Số cờ trên bộ v1 `r2_L*_K2.csv` (T7) | — | 36 (L1 9, L2 6, L3 18, L5 3) | L4 chưa có K2 |
+| Số cờ trên bộ v1 `r2_L*_K2.csv` (T7) | — | 43 (L1 9, L2 6, L3 18, L4 7, L5 3) | đủ 5 phần việc |
 
 Theo snapshot (cờ khớp/cờ): `r2_L1_K1` 6/17, `r2_L3_K1` 4/22, `r2_L4_T` 8/13; 7 snapshot còn lại 0 cờ khớp.
 
@@ -198,6 +198,6 @@ Khác biệt cần lưu ý khi so hai vòng: K1/K2 đổi chỗ, guideline v1 th
 - Theo CR-L2-02, phần lớn hộp Bus vòng 1 rộng quá: `R_BUS` gắn cờ 7/8 Bus trên bộ v0 cuối của L1, L4, trong đó 6 hộp rộng hơn cụm điểm 0,23–0,89 m. Tác giả vòng 2 cần thu rộng các hộp này về theo cụm điểm.
 - L3 K1 có 36 dòng cờ nhầm dùng chung một lý do mẫu, trong đó 4 cờ `R_BUS` vẫn là lỗi theo v1. Vòng 2 nên ghi số đo cho từng cờ giữ lại (như các tệp `flags_L*_r2_*.csv`).
 - Vòng 2 (đủ 5 phần việc, luật hiện tại): recall 17/46 = 0,370, precision tối thiểu 17/123 = 0,138; chấm theo hộp 29/44. Cả 17 cờ khớp nằm trên 3 snapshot mà cổng QC không được làm kỹ (`r2_L4_T` giữ cờ sai lý do, `r2_L3_K1` ghi cờ nhầm theo v0, `r2_L1_K1` không xử lý cờ). Snapshot làm cổng kỹ có 0 cờ khớp.
-- Bộ v1 còn 36 cờ trên 4 phần việc (L4 chưa có K2); chỉ L1 có tệp cổng K2 ghi lý do từng cờ.
+- Bộ v1 (đủ 5 phần việc) còn 43 cờ; chỉ L1 có tệp cổng K2 ghi lý do từng cờ.
 - Lỗ hổng lớn nhất vòng 2 là hộp ngược đầu 180° (E1 0/10) và hộp ma (E6 1/8). Cần luật so hướng với xe cùng làn.
 - So snapshot giữa các lượt bắt được 2 lỗi chuyền (K2 L2 nạp nhầm bản T; K1 L3 dựng từ bản T cũ nên mất 3 Bus đã sửa). Nên thêm vào quy trình: trước khi nộp, so số hộp và vị trí với snapshot của lượt trước.
