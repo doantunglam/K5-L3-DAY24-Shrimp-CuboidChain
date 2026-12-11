@@ -78,3 +78,13 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 2,L1,s05f09,6206,Car,TA,TB,3,E7,nhe,khong,,"cờ nhầm (R_LECH): tỷ lệ 0,11 sát ngưỡng, tâm lệch < 0,3 m",co
 2,L1,s05f40,6232,Bus,TA,TB,3,E7,nhe,khong,,"cờ nhầm (R_LECH): Bus sát xe ego, điểm ngoài là vật bên cạnh",co
 2,L1,s05f40,6233,Car,TA,TB,3,E4,nhe,khong,,"cờ nhầm (R_LOP): xe van chở khách cao 2,30 m, giữ Car",co
+2,L4,s01f48,5022,Car,TD,TE,3,E1,nang,co,PL,"ngược đầu từ pre-label (yaw 1.46 rad giữ nguyên qua r1 và T/K1 vòng 2); K2 TE xoay 180° tay trên CVAT cho khớp hướng xe trên camera (1.46 -> 4.63 rad); cach xe 37.3 m",khong
+2,L4,s02f03,5032,Car,TD,TE,3,E7,chinh,co,K1,"K1 dời tâm 0,90 m về phía xe theo cụm điểm (chỉ thấy mặt gần), hộp lệch khỏi thân xe; K2 TE kéo hộp lại cho khớp xe trên camera và view Top, dời tâm 0,73 m; cach xe 17.6 m",khong
+2,L4,s02f35,5043,Car,TD,TE,3,E2,chinh,co,PL,"hộp 4749 ở bản T; TD đã báo đáy lệch, K1 chưa sửa; nền quanh hộp khoảng -1,75 m, đáy K1 -1,38 m (lệch 0,37 m); K2 TE hạ đáy 0,19 m (còn lệch khoảng 0,18 m); checks.py vẫn cắm E2 sau khi sửa vì 33 điểm nhiễu ở z khoảng -13 m kéo mức nền ước lượng xuống -13,18 m, cần lọc điểm thấp bất thường trong R_DAY; cach xe 29.7 m",co
+2,L4,s02f35,5043,Car,TD,TE,3,E7,chinh,co,K1,"K1 dời tâm 0,90 m về phía xe theo cụm điểm (chỉ thấy mặt gần), hộp lệch khỏi thân xe; K2 TE kéo hộp lại cho khớp xe trên camera và view Top, dời tâm 1,00 m; cach xe 29.7 m",co
+2,L4,s02f35,5043,Car,TD,TE,3,E1,nang,co,PL,"ngược đầu từ pre-label (yaw 4.70 rad giữ nguyên qua r1 và T/K1 vòng 2); K2 TE xoay 180° tay trên CVAT cho khớp hướng xe trên camera (4.70 -> 1.52 rad); cach xe 29.7 m",khong
+2,L4,s01f23,4999,Car,TD,TE,3,E7,nhe,khong,T,"cờ nhầm (R_LECH): K2 TE xem camera và view Top/Side, hộp khớp xe, giữ nguyên; cach xe 35.7 m",co
+2,L4,s01f23,5001,Cyclist,TD,TE,3,E6,nhe,khong,T,"cờ nhầm (R_LECH): K2 TE xem camera và view Top/Side, có vật và hộp khớp, giữ nguyên; cach xe 42.1 m",co
+2,L4,s01f48,5018,Car,TD,TE,3,E1,nhe,khong,T,"cờ nhầm (R_TRUC): K2 TE xem camera và view Top/Side, hướng hộp khớp xe, giữ nguyên; cach xe 29.1 m",co
+2,L4,s01f48,5025,Cyclist,TD,TE,3,E3,nhe,khong,T,"cờ nhầm (R_SIZE): K2 TE xem camera và view Top/Side, hộp khớp xe, giữ nguyên; cach xe 29.1 m",co
+2,L4,s02f35,5036,Car,TD,TE,3,E7,nhe,khong,T,"cờ nhầm (R_LECH): K2 TE xem camera và view Top/Side, hộp khớp xe, giữ nguyên; cach xe 6.0 m",co
