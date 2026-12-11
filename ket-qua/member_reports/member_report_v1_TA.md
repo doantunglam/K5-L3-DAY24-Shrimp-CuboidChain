@@ -1,6 +1,6 @@
 # Member report v1 · TA (doantunglam)
 
-Viết sau vòng 2. Số liệu lấy từ snapshot và audit đã nộp trên `main`, đo bằng `checks.py` hiện hành, không lấy từ gold. Mục "Chỉ số phụ" và bảng kết quả chưa đủ vì còn thiếu K2 của L4 (TE); phần này sẽ cập nhật khi có `r2_L4_K2.csv` và audit lượt 3 của L4.
+Viết sau vòng 2. Số liệu lấy từ snapshot và audit đã nộp trên `main`, đo bằng `checks.py` hiện hành, không lấy từ gold. Chỉ số phụ đã đo sau khi có `r2_L4_K2.csv` và audit lượt 3 của L4 (TE).
 
 ## Chỉ số cá nhân (cam kết ở v0)
 
@@ -25,7 +25,7 @@ Viết sau vòng 2. Số liệu lấy từ snapshot và audit đã nộp trên `
 
 ## Chỉ số phụ (vai K1, L4)
 
-Số vật thiếu (E5) mà K2 tìm thêm sau lượt K1 của tôi: vòng 1 = 3, mục tiêu vòng 2 ≤ 1. **Chưa đo:** `r2_L4_K2.csv` và audit lượt 3 của L4 (TE) chưa có. Số tôi biết chắc là ở lượt K1 tôi không thêm hộp nào (78 hộp so với 79 của T, sau khi xóa 1 hộp ma), và không tìm thấy hộp thiếu nào trên camera; điều này chỉ là kết quả của lượt tôi, K2 mới là phép đo.
+Số vật thiếu (E5) mà K2 tìm thêm sau lượt K1 của tôi ở L4: vòng 1 = 3, vòng 2 = **0** (mục tiêu ≤ 1, **đạt**). Cách đo: đếm dòng `ma_loi = E5` ở `audit_log_r2.csv`, `lat = L4`, `luot = 3` (TE kiểm K2 sau K1 của tôi); không có dòng nào. Hạn chế: chỉ số đo thiếu vật, không đo lỗi khác. Cùng lượt K2 đó TE ghi 2 lỗi **E7 mức chính nguồn K1** (hộp 5032 và 5043, tôi dời tâm 0,90 m theo cụm điểm chỉ thấy mặt gần nên hộp lệch). Đây là lỗi do lượt của tôi, nằm ngoài chỉ số phụ nhưng cần ghi nhận.
 
 ## Ba kết luận
 
