@@ -101,3 +101,6 @@
 1,L4,s03f55,31261,Cyclist,TD,TE,2,E6,chinh,co,T,xoa hop (K1 TE); cach xe 14.1 m; co script E7; camera không thấy vật, điểm LiDAR là cây và hàng rào
 1,L4,s03f55,31262,Car,TD,TE,2,E6,chinh,co,T,xoa hop (K1 TE); cach xe 11.8 m; co script E7; camera không thấy vật, điểm LiDAR là cây và hàng rào
 1,L4,s03f55,31263,Car,TD,TE,2,E6,chinh,co,T,xoa hop (K1 TE); cach xe 15.8 m; co script E7; camera không thấy vật, điểm LiDAR là cây và hàng rào
+1,L5,s04f24,,Cyclist,TE,TB,3,E5,nang,co,PL,"xe máy có người ~15 m phía trước (x -1.6 y 15.2), 220 điểm LiDAR; camera cam09 thấy rõ; T và K1 đều bỏ sót; đã thêm theo R-TD-1"
+1,L5,s04f24,,Cyclist,TE,TB,3,E5,nang,co,PL,"xe máy chở thùng hàng xanh ~19 m (x -19.4 y 2.1), 120 điểm LiDAR; camera cam07/cam08 thấy rõ; đã thêm"
+1,L5,s04f24,,Pedestrian,TE,TB,3,E5,nang,co,PL,"người áo đỏ đứng cạnh rào ~24 m (x -24.1 y -2.1), 79 điểm LiDAR; camera cam07 thấy rõ; đã thêm"
