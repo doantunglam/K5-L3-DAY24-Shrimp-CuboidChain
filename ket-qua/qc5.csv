@@ -1,0 +1,61 @@
+qc_id,lat,frame,box_id,class,dist_m,dung_sai,ma_loi,muc,rule_id,ambiguous_pending,ghi_chu
+QC-001,L1,s01f39,6362,Car,17.3,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 6
+QC-002,L1,s01f39,6366,Car,35.2,guideline_v1 muc 8.1,OK,,,no,xa_30_50; stt 7
+QC-003,L1,s01f39,6371,Cyclist,11.2,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 5
+QC-004,L1,s02f07,6374,Car,27.8,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 20
+QC-005,L1,s02f07,6384,Car,37.6,guideline_v1 muc 8.1,OK,,,no,xa_30_50; stt 21
+QC-006,L1,s03f15,6398,Car,21.5,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 28
+QC-007,L1,s03f15,6401,Cyclist,22.2,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 29
+QC-008,L1,s03f18,6413,Car,16.5,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 30
+QC-009,L1,s03f18,6416,Car,40.6,guideline_v1 muc 8.1,OK,,,no,xa_30_50; stt 32
+QC-010,L1,s03f18,6420,Pedestrian,27.6,guideline_v1 muc 8.1,OK,,,no,bay; stt 31
+QC-011,L1,s05f40,6454,Car,33.7,guideline_v1 muc 8.1,OK,,,no,xa_30_50; stt 54
+QC-012,L1,s05f40,6457,Car,19.5,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 53
+QC-013,L2,s02f01,6083,Car,16.3,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 17
+QC-014,L2,s02f01,6084,Car,29.7,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 18
+QC-015,L2,s02f01,6085,Car,44.6,guideline_v1 muc 8.1,OK,,,no,bay; stt 19
+QC-016,L2,s02f01,6088,Bus,6.1,guideline_v1 muc 8.1,OK,,,no,truck_bus; stt 16
+QC-017,L2,s02f42,6103,Car,23.5,guideline_v1 muc 8.1,OK,,R_LECH,no,ngau_nhien; stt 23; script co R_LECH nhung TD xem CVAT: dat
+QC-018,L2,s03f01,6111,Car,12.2,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 24
+QC-019,L2,s03f01,6118,Car,34.0,guideline_v1 muc 8.1,OK,,,no,xa_30_50; stt 26
+QC-020,L2,s03f01,6119,Car,16.4,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 25
+QC-021,L2,s03f58,6126,Car,15.0,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 36
+QC-022,L2,s03f58,6127,Car,37.2,guideline_v1 muc 8.1,OK,,,no,xa_30_50; stt 38
+QC-023,L2,s03f58,6131,Car,39.8,guideline_v1 muc 8.1,OK,,,no,xa_30_50; stt 39
+QC-024,L2,s03f58,6133,Bus,22.9,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 37
+QC-025,L3,s04f29,2084,Car,43.9,guideline_v1 muc 8.1,OK,,,no,xa_30_50; stt 45
+QC-026,L3,s04f29,2091,Car,32.8,guideline_v1 muc 8.1,OK,,,no,xa_30_50; stt 44
+QC-027,L3,s04f47,2097,Car,7.5,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 46
+QC-028,L3,s04f47,2099,Car,27.3,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 47
+QC-029,L3,s05f02,2108,Car,14.1,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 49
+QC-030,L3,s05f26,2122,Car,22.5,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 51
+QC-031,L3,s05f26,2125,Car,47.5,guideline_v1 muc 8.1,E6,chinh,R_LECH,no,"xa_30_50; stt 52; hộp ma: TD xem camera và point cloud ở task 19, không có ô tô"
+QC-032,L3,s05f26,2134,Cyclist,18.6,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 50
+QC-033,L3,s05f43,2155,Car,27.7,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 55
+QC-034,L3,s05f43,2157,Truck,36.3,guideline_v1 muc 8.1,OK,,R_DAY,no,xa_30_50; stt 57; script co R_DAY nhung TD xem CVAT: dat
+QC-035,L3,s05f43,2159,Car,33.0,guideline_v1 muc 8.1,E7,chinh,R_LECH,no,"bay; stt 56; tâm lệch >0,3 m so với thân xe ở view Top"
+QC-036,L3,s05f43,2162,Car,41.9,guideline_v1 muc 8.1,OK,,,no,xa_30_50; stt 58
+QC-037,L4,s01f23,2180,Car,35.7,guideline_v1 muc 8.1,E7,chinh,R_LECH,no,"xa_30_50; stt 3; tâm lệch >0,3 m so với thân xe ở view Top"
+QC-038,L4,s01f23,2182,Cyclist,42.1,guideline_v1 muc 8.1,E6,chinh,R_LECH,no,"xa_30_50; stt 4; hộp ma: TD xem camera và point cloud ở task 19, không có xe đạp"
+QC-039,L4,s01f23,2186,Cyclist,16.9,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 1
+QC-040,L4,s01f23,2189,Cyclist,23.5,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 2
+QC-041,L4,s01f48,2199,Car,29.1,guideline_v1 muc 8.1,OK,,R_TRUC,no,ngau_nhien; stt 13; script co R_TRUC nhung TD xem CVAT: dat
+QC-042,L4,s01f48,2200,Car,22.1,guideline_v1 muc 8.1,OK,,,no,bay; stt 12
+QC-043,L4,s01f48,2202,Truck,34.8,guideline_v1 muc 8.1,OK,,,no,xa_30_50; stt 15
+QC-044,L4,s01f48,2206,Cyclist,29.1,guideline_v1 muc 8.1,E3,chinh,R_SIZE,no,"ngau_nhien; stt 14; dài 1,25 m, xe đạp dài hơn hộp rõ rệt (>15%)"
+QC-045,L4,s03f13,2229,Car,12.4,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 27
+QC-046,L4,s03f55,2238,Car,9.4,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 33
+QC-047,L4,s03f55,2240,Car,21.6,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 35
+QC-048,L4,s03f55,2241,Cyclist,15.3,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 34
+QC-049,L5,s01f45,5891,Car,13.8,guideline_v1 muc 8.1,OK,,,no,bay; stt 9
+QC-050,L5,s01f45,5895,Cyclist,12.9,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 8
+QC-051,L5,s01f45,5900,Pedestrian,27.4,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 11
+QC-052,L5,s01f45,5902,Pedestrian,16.7,guideline_v1 muc 8.1,E7,chinh,R_LECH,no,"bay; stt 10; tâm lệch >0,3 m so với người ở view Top"
+QC-053,L5,s02f34,5904,Car,16.9,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 22
+QC-054,L5,s04f24,5916,Car,20.0,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 41
+QC-055,L5,s04f24,5932,Car,7.5,guideline_v1 muc 8.1,OK,,,no,ngau_nhien; stt 40
+QC-056,L5,s04f24,5935,Car,30.7,guideline_v1 muc 8.1,OK,,,no,xa_30_50; stt 43
+QC-057,L5,s04f24,5942,Pedestrian,24.2,guideline_v1 muc 8.1,E7,chinh,R_LECH,no,"ngau_nhien; stt 42; tâm lệch >0,3 m so với người ở view Top"
+QC-058,L5,s04f57,5951,Car,40.5,guideline_v1 muc 8.1,OK,,,no,xa_30_50; stt 48
+QC-059,L5,s05f46,5974,Car,46.0,guideline_v1 muc 8.1,OK,,,no,xa_30_50; stt 60
+QC-060,L5,s05f46,5976,Truck,9.2,guideline_v1 muc 8.1,OK,,,no,truck_bus; stt 59
