@@ -1,0 +1,6 @@
+lat,frame,finding_id,trang_thai,class,dist_m,ma_loi,muc,rule_id,bang_chung,nguoi_kiem,nguoi_phan_xu,ghi_chu
+L1,s05f40,,cho_phan_xu,,,,,,8 hộp trong 50 m,TD,,"TD đã quét, nghi có vật thiếu hộp nhưng chưa xác định được frame và vị trí; cần quét lại và đưa ra phân xử"
+L2,s03f24,,cho_phan_xu,,,,,,4 hộp trong 50 m,TD,,"TD đã quét, nghi có vật thiếu hộp nhưng chưa xác định được frame và vị trí; cần quét lại và đưa ra phân xử"
+L3,s04f47,,cho_phan_xu,,,,,,8 hộp trong 50 m,TD,,"TD đã quét, nghi có vật thiếu hộp nhưng chưa xác định được frame và vị trí; cần quét lại và đưa ra phân xử"
+L4,s02f03,,cho_phan_xu,,,,,,9 hộp trong 50 m,TD,,"TD đã quét, nghi có vật thiếu hộp nhưng chưa xác định được frame và vị trí; cần quét lại và đưa ra phân xử"
+L5,s05f46,,cho_phan_xu,,,,,,7 hộp trong 50 m,TD,,"TD đã quét, nghi có vật thiếu hộp nhưng chưa xác định được frame và vị trí; cần quét lại và đưa ra phân xử"
