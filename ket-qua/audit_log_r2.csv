@@ -2,8 +2,6 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 2,L5,s01f45,,Pedestrian,TE,TB,2,E5,nang,co,T,"người áo hồng đứng sát cụm xe đạp vàng (cam07), tâm (-13,51; -9,76) cách 16,8 m; 65 điểm, cao 1,64 m trên nền -1,16, không thuộc hộp nào; không ngồi trên xe nên gán Pedestrian theo [R-RL-1]; thêm hộp 6360 trong r2_L5_K1",khong
 2,L5,s04f24,2030,Pedestrian,TE,TB,2,E7,nhe,khong,T,"cờ nhầm: người đứng sát rào, điểm rào nằm trong vành quanh hộp; tâm cụm nằm trong hộp",co
 2,L5,s05f46,2061,Car,TE,TB,2,E3,nhe,khong,T,"cờ nhầm: xe gầm thấp, điểm cao nhất 1,05 m trên nền, hộp cao 1,15 m",co
-2,L2,s03f01,6248,Cyclist,TB,TD,2,E2,chinh,co,PL,TD xem view Side: đáy Cyclist lơ lửng trên mặt đường; đáy -1.23 -> -1.60 m (mặt đường ước từ LiDAR); cach xe 15.8 m,co
-2,L2,s03f58,6266,Cyclist,TB,TD,2,E2,chinh,co,T,TD xem view Side: đáy Cyclist lơ lửng trên mặt đường; đáy -1.38 -> -1.74 m (mặt đường ước từ LiDAR); cach xe 22.2 m,co
 2,L2,s02f01,6217,Car,TB,TD,2,E3,chinh,co,PL,"TD xác nhận kích thước sai so với cụm điểm, đã sửa; kích thước 4.07->4.07/1.66->1.97/1.44->1.46; cach xe 13.9 m",co
 2,L2,s02f01,6218,Car,TB,TD,2,E1,nang,co,PL,"TD xem camera: thấy đèn hậu đỏ ở đầu hộp cũ -> ngược đầu, đã xoay 180°; ngược đầu: xoay 173°; cach xe 35.0 m",khong
 2,L2,s02f01,6219,Car,TB,TD,2,E6,chinh,co,T,"TD xem camera: không thấy xe -> hộp ma, đã xóa hộp; đã xóa hộp; cach xe 28.3 m",khong
@@ -14,6 +12,5 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 2,L2,s02f42,6237,Car,TB,TD,2,E1,nang,co,PL,"TD xem camera: thấy đèn hậu đỏ ở đầu hộp cũ -> ngược đầu, đã xoay 180°; ngược đầu: xoay 171°; cach xe 39.4 m",khong
 2,L2,s03f24,6256,Car,TB,TD,2,E1,nang,co,PL,"TD xem camera: thấy đèn hậu đỏ ở đầu hộp cũ -> ngược đầu, đã xoay 180°; ngược đầu: xoay 178°; cach xe 24.7 m",khong
 2,L2,s03f24,6259,Car,TB,TD,2,E6,chinh,co,T,"TD xem camera: không thấy xe -> hộp ma, đã xóa hộp; đã xóa hộp; cach xe 36.3 m",khong
-2,L2,s03f58,6261,Car,TB,TD,2,E1,nang,co,PL,"TD xem camera: thấy đèn hậu đỏ ở đầu hộp cũ -> ngược đầu, đã xoay 180°; ngược đầu: xoay 177°; cach xe 37.2 m",khong
 2,L2,s03f58,6265,Car,TB,TD,2,E1,nang,co,PL,"TD xem camera: thấy đèn hậu đỏ ở đầu hộp cũ -> ngược đầu, đã xoay 180°; ngược đầu: xoay 180°; cach xe 39.8 m",khong
 2,L2,s03f58,6267,Bus,TB,TD,2,E1,nang,co,T,"TD xem camera: thấy đèn hậu đỏ ở đầu hộp cũ -> ngược đầu, đã xoay 180°; ngược đầu: xoay 179°; cach xe 22.9 m",khong
